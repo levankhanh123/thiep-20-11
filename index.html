@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20/11</title>
+
+    <!-- jQuery & turn.js -->
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/3/turn.min.js"></script>
+
+    <!-- Bootstrap grid (nếu cần) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.2.3/css/bootstrap-grid.min.css"
+          integrity="sha512-JQksK36WdRekVrvdxNyV3B0Q1huqbTkIQNbz1dlcFVgNynEMRl0F8OSqOGdVppLUDIvsOejhr/W5L3G/b3J+8w=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Animate & Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+          integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            /* Nền tổng thể pastel */
+            background: radial-gradient(circle at top, #fdf6ee 0%, #f4ebdf 35%, #e3f4ec 75%, #c3e3d4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Times New Roman", Georgia, serif;
+            perspective: 2000px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.12);
+        }
+
+        /* BOOK CONTAINER */
+
+        #book-container {
+            position: relative;
+            width: 700px;
+            height: 430px;
+            filter: drop-shadow(0 25px 55px rgba(12, 44, 36, 0.35));
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        #book {
+            width: 100%;
+            height: 100%;
+            box-shadow:
+                    0 40px 90px rgba(7, 34, 29, 0.5),
+                    0 0 0 4px rgba(160, 203, 186, 0.85),
+                    inset 0 0 40px rgba(0, 0, 0, 0.18),
+                    0 0 90px rgba(202, 235, 222, 0.6);
+            border-radius: 30px;
+            position: relative;
+            background: radial-gradient(circle at top left, #b9e3d0 0%, #6ea892 40%, #315f50 100%);
+        }
+
+        .page {
+            background: linear-gradient(135deg, #fdfefc 0%, #f3faf6 100%);
+            position: relative;
+            border-right: 1px solid #c9e3d7;
+            box-shadow:
+                    inset -4px 0 12px rgba(0, 0, 0, 0.1),
+                    inset 1px 0 0 rgba(255, 255, 255, 0.6),
+                    inset -1px 1px 2px rgba(0, 0, 0, 0.06);
+            border-radius: 22px;
+        }
+
+        .page.inner-page {
+            border-radius: 20px;
+            margin: 3px;
+            background: linear-gradient(135deg, #ffffff 0%, #f4faf7 100%);
+            box-shadow:
+                    inset -3px 0 8px rgba(0, 0, 0, 0.09),
+                    inset 1px 0 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .page::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right,
+            rgba(0, 0, 0, 0.02),
+            transparent 10%,
+            transparent 90%,
+            rgba(0, 0, 0, 0.03));
+            pointer-events: none;
+        }
+
+        /* Front cover */
+
+        .front-cover {
+            background: linear-gradient(135deg, #99d7c4 0%, #68b49b 35%, #3f8a70 65%, #255549 100%);
+            color: #fefdf8;
+            text-align: center;
+            font-size: 56px;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            text-shadow:
+                    0 6px 18px rgba(0, 0, 0, 0.55),
+                    0 0 30px rgba(167, 223, 199, 0.5);
+            letter-spacing: 3px;
+        }
+
+        .front-cover::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.22), transparent 55%),
+                    radial-gradient(circle at 80% 0%, rgba(255, 255, 255, 0.16), transparent 60%),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.1), transparent 55%);
+            z-index: 1;
+        }
+
+        .front-cover::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 42%;
+            background: linear-gradient(to left, rgba(0, 0, 0, 0.18), transparent);
+            z-index: 1;
+        }
+
+        .cover-text {
+            position: relative;
+            z-index: 2;
+        }
+
+        .front-cover small {
+            margin-top: 15px;
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            opacity: 0.97;
+            display: block;
+        }
+
+        /* Back cover */
+
+        .back-cover {
+            background: linear-gradient(135deg, #e4f4ed 0%, #c7e4d5 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #386456;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Inner pages */
+
+        .inner-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .page-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 18px;
+        }
+
+        .turn-page {
+            box-shadow: inset -3px 0 8px rgba(0, 0, 0, 0.16) !important;
+        }
+
+        .turn-page::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right,
+            rgba(0, 0, 0, 0.08),
+            transparent 25%);
+            pointer-events: none;
+        }
+
+        /* Bubble background */
+
+        @keyframes bubbleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(120px) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        .bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%,
+            rgba(223, 248, 255, 0.95),
+            rgba(156, 220, 208, 0.45),
+            rgba(126, 186, 176, 0.08));
+            box-shadow:
+                    inset -2px -2px 8px rgba(0, 0, 0, 0.15),
+                    inset 2px 2px 8px rgba(255, 255, 255, 0.7),
+                    0 0 20px rgba(146, 214, 199, 0.6);
+            pointer-events: none;
+            animation: bubbleFloat linear infinite;
+            z-index: 0;
+        }
+
+        /* TEXT "CLICK" */
+
+        #text-click {
+            position: absolute;
+            bottom: 6%;
+            left: 50%;
+            transform: translate(-50%, 14px);
+            font-family: fantasy;
+            color: #ffe5eb;
+            font-size: 32px;
+            z-index: 10;
+            text-shadow:
+                    0 0 10px rgba(0, 0, 0, 0.5),
+                    0 0 14px rgba(255, 255, 255, 0.7);
+            opacity: 0;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            pointer-events: none;
+        }
+
+        .show-click {
+            opacity: 1 !important;
+            transform: translate(-50%, 0) !important;
+        }
+
+        /* LETTER SCENE (CASTLE) */
+
+        #castle {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            background-color: #F6F0EB;
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+        }
+
+        .letter {
+            position: relative;
+            z-index: 1;
+        }
+
+        .valentines {
+            position: relative;
+            top: 50px;
+            cursor: pointer;
+            animation: up 3s linear infinite;
+        }
+
+        @keyframes up {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        /* ENVELOPE – xanh pastel */
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: #9fd6c2;
+        }
+
+        .envelope:before {
+            background-color: #9fd6c2;
+            content: "";
+            position: absolute;
+            width: 212px;
+            height: 212px;
+            transform: rotate(45deg);
+            top: -105px;
+            left: 44px;
+            border-radius: 30px 0 0 0;
+        }
+
+        .card {
+            position: absolute;
+            background-color: #fdfcf7;
+            width: 270px;
+            height: 170px;
+            top: 5px;
+            left: 15px;
+            box-shadow: -5px -5px 100px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+        }
+
+        .card:before {
+            content: "";
+            position: absolute;
+            border: 2px dotted #4f8f78;
+            width: 240px;
+            height: 140px;
+            left: 12px;
+            top: 12px;
+            border-radius: 10px;
+        }
+
+        .text {
+            position: absolute;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 26px;
+            text-align: center;
+            line-height: 25px;
+            top: 26px;
+            left: 75px;
+            color: #0b3b32;
+        }
+
+        .heart {
+            background-color: #ff5a7a;
+            display: inline-block;
+            height: 30px;
+            margin: 0 10px;
+            position: relative;
+            top: 110px;
+            left: 105px;
+            transform: rotate(-45deg);
+            width: 30px;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            background-color: #ff5a7a;
+            border-radius: 50%;
+            height: 30px;
+            position: absolute;
+            width: 30px;
+        }
+
+        .heart:before {
+            top: -15px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 15px;
+            top: 0;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0
+        }
+
+        .one,
+        .two,
+        .three,
+        .four,
+        .five {
+            background-color: #ff5a7a;
+            display: inline-block;
+            height: 10px;
+            margin: 0 10px;
+            position: relative;
+            transform: rotate(-45deg);
+            width: 10px;
+            top: 50px;
+        }
+
+        .one:before,
+        .one:after,
+        .two:before,
+        .two:after,
+        .three:before,
+        .three:after,
+        .four:before,
+        .four:after,
+        .five:before,
+        .five:after {
+            content: "";
+            background-color: #ff5a7a;
+            border-radius: 50%;
+            height: 10px;
+            position: absolute;
+            width: 10px;
+        }
+
+        .one:before,
+        .two:before,
+        .three:before,
+        .four:before,
+        .five:before {
+            top: -5px;
+            left: 0;
+        }
+
+        .one:after,
+        .two:after,
+        .three:after,
+        .four:after,
+        .five:after {
+            left: 5px;
+            top: 0;
+        }
+
+        .one {
+            left: 10px;
+            animation: heart 1s ease-out infinite;
+        }
+
+        .two {
+            left: 30px;
+            animation: heart 2s ease-out infinite;
+        }
+
+        .three {
+            left: 50px;
+            animation: heart 1.5s ease-out infinite;
+        }
+
+        .four {
+            left: 70px;
+            animation: heart 2.3s ease-out infinite;
+        }
+
+        .five {
+            left: 90px;
+            animation: heart 1.7s ease-out infinite;
+        }
+
+        @keyframes heart {
+            0% {
+                transform: translateY(0) rotate(-45deg) scale(0.3);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-150px) rotate(-45deg) scale(1.3);
+                opacity: 0.5;
+            }
+        }
+
+        .front {
+            position: absolute;
+            border-right: 180px solid #7cc1aa;
+            border-top: 95px solid transparent;
+            border-bottom: 100px solid transparent;
+            left: 120px;
+            top: 5px;
+            width: 0;
+            height: 0;
+            z-index: 10;
+        }
+
+        .front:before {
+            position: absolute;
+            content: "";
+            border-left: 300px solid #9fd6c2;
+            border-top: 195px solid transparent;
+            left: -120px;
+            top: -95px;
+            width: 0;
+            height: 0;
+        }
+
+        .shadow {
+            position: absolute;
+            width: 330px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.25);
+            top: 265px;
+            left: -15px;
+            animation: scale 3s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes scale {
+            0%,
+            100% {
+                transform: scaleX(1);
+            }
+
+            50% {
+                transform: scaleX(0.85);
+            }
+        }
+
+        /* Letter popup */
+
+        .wrapperLetterForm {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+        }
+
+        .boxLetter {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .boxLetter .formLetter {
+            position: relative;
+            width: 600px;
+            height: 350px;
+            background-color: #ecf9f5;
+            border-radius: 20px;
+            z-index: 100;
+            padding: 20px 15px;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 12px;
+        }
+
+        .formLetter .wrapperLetter {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border: 2px dashed #7cc1aa;
+            border-radius: inherit;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .boxLetter .before {
+            position: absolute;
+            width: 600px;
+            height: 350px;
+            background: #f7fbf8;
+            transform: rotate(-15deg);
+            border-radius: 20px;
+            z-index: 10;
+        }
+
+        .formLetter .heartLetter {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ecf9f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .heartLetter:first-child {
+            right: 5px;
+            top: 10px;
+        }
+
+        .heartLetter:nth-child(2) {
+            left: 5px;
+            bottom: 10px;
+        }
+
+        .heartLetter .heartLetterItem {
+            position: relative;
+            width: 10px;
+            height: 10px;
+            transform: rotate(45deg);
+            background: #ff6f91;
+        }
+
+        .heartLetterItem::before,
+        .heartLetterItem::after {
+            position: absolute;
+            content: '';
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit;
+        }
+
+        .heartLetterItem::before {
+            top: -50%;
+        }
+
+        .heartLetterItem::after {
+            left: -50%;
+        }
+
+        .textLetter {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Lá thư = 1 tờ giấy trượt trái/phải */
+
+        .letterPage {
+            position: absolute;
+            inset: 16px 22px 46px 22px;
+            background: linear-gradient(135deg, #fdfefc 0%, #f2fbf7 100%);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 26px 32px;
+            transition: transform 0.6s ease, opacity 0.6s ease;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .letterPage::before {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border-radius: 18px;
+            border: 2px dashed #7cc1aa;
+        }
+
+        .letterPage * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .letterPage.off-right {
+            transform: translateX(60px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .letterPage.off-left {
+            transform: translateX(-60px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .letterPage.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .letterPage.slide-out-left {
+            transform: translateX(-60px);
+            opacity: 0;
+        }
+
+        .letterPage.prep-slide-in {
+            transform: translateX(60px);
+            opacity: 0;
+        }
+
+        .textLetter h2 {
+            font-size: 30px;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 18px;
+            text-align: center;
+            color: #064d3b;
+        }
+
+        .textLetter .contentLetter {
+            font-size: 16px;
+            text-align: left;
+            padding: 0;
+            margin-top: 5px;
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #05322a;
+        }
+
+        .fa-xmark {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 25px;
+            z-index: 200;
+        }
+
+        .heartAnimation {
+            position: absolute;
+            width: 180px;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.88;
+        }
+
+        .heartAnimation img {
+            width: 100%;
+        }
+
+        .mewmew1,
+        .mewmew2 {
+            position: absolute;
+            width: 90px;
+            bottom: 0;
+        }
+
+        .mewmew1 {
+            left: 0;
+        }
+
+        .mewmew2 {
+            right: 0;
+        }
+
+        .mewmew1 img,
+        .mewmew2 img {
+            width: 100%;
+        }
+        @media (max-width: 900px) {
+    #book-container {
+        width: 95vw !important;
+        height: 65vh !important;
+    }
+
+    #book {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .page {
+        border-radius: 12px !important;
+    }
+
+    .front-cover {
+        font-size: 36px !important;
+    }
+
+    #text-click {
+        font-size: 20px !important;
+        bottom: -14% !important;
+    }
+
+    body {
+        overflow: auto !important;
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<!-- Nhạc nền: BỎ autoplay, CHỈ để loop -->
+<audio id="bg-music" src="Gieo_man_xanh.mp3" loop></audio>
+
+<!-- Scene 1: Book -->
+<div id="book-container">
+    <div id="book">
+        <!-- Bìa trước -->
+        <div class="page front-cover">
+            <div class="cover-text">
+                CHÚC MỪNG<br>20 / 11
+                <small>Ngày Nhà giáo Việt Nam</small>
+            </div>
+        </div>
+
+        <!-- Các trang ruột (trống hoặc bạn chèn thêm nội dung/ảnh) -->
+        <div class="page inner-page"></div>
+        <div class="page inner-page"></div>
+        <div class="page inner-page"></div>
+        <div class="page inner-page"></div>
+        <div class="page inner-page"></div>
+        <div class="page inner-page"></div>
+        <div class="page inner-page"></div>
+        <div class="page inner-page"></div>
+        <div class="page inner-page"></div>
+        <div class="page inner-page"></div>
+
+        <!-- Trang có ảnh (cuối sách) -->
+        <div class="page inner-page">
+            <img class="page-image" src="anh1.png" alt="Trang 12">
+        </div>
+        <div class="page inner-page">
+            <img class="page-image" src="anh2.png" alt="Trang 13">
+        </div>
+    </div>
+</div>
+
+<!-- Text click -->
+<div id="text-click">Click vào quyển sách nhé!</div>
+
+<!-- Scene 2: Castle + Envelope -->
+<div id="castle">
+    <div class="letter">
+        <div class="valentines">
+            <div class="envelope"></div>
+            <div class="front"></div>
+            <div class="card">
+                <div class="text">Vietnamese</br>
+                    Teachers'</br> Day!
+                </div>
+                <div class="heart"></div>
+            </div>
+            <div class="hearts">
+                <div class="one"></div>
+                <div class="two"></div>
+                <div class="three"></div>
+                <div class="four"></div>
+                <div class="five"></div>
+            </div>
+        </div>
+        <div class="shadow"></div>
+    </div>
+</div>
+
+<!-- Popup thư -->
+<div class="wrapperLetterForm">
+    <div class="boxLetter">
+        <i class="fa-solid fa-xmark"></i>
+        <div class="formLetter">
+            <div class="heartLetter">
+                <div class="heartLetterItem"></div>
+            </div>
+            <div class="heartLetter">
+                <div class="heartLetterItem"></div>
+            </div>
+
+            <div class="wrapperLetter">
+                <!-- 3 tờ giấy lá thư -->
+                <div class="textLetter">
+                    <div class="letterPage active">
+                        <h2></h2>
+                        <p class="contentLetter"></p>
+                    </div>
+                    <div class="letterPage off-right">
+                        <h2></h2>
+                        <p class="contentLetter"></p>
+                    </div>
+                    <div class="letterPage off-right">
+                        <h2></h2>
+                        <p class="contentLetter"></p>
+                    </div>
+
+                    <div class="heartAnimation">
+                        <img src="heartAnimation.gif" alt="">
+                    </div>
+                </div>
+
+                <div class="mewmew1">
+                    <img src="mewmew.gif" alt="">
+                </div>
+                <div class="mewmew2">
+                    <img src="mewmew.gif" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="before"></div>
+    </div>
+</div>
+
+<!-- AnimeJS nếu cần thêm hiệu ứng -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
+
+<!-- Script: Thư 3 lá chạy liên tục + hiệu ứng tờ giấy trượt -->
+<script>
+    // Dữ liệu cho 3 lá thư
+    const letterData = [
+        {
+            title: "Lá thư thứ nhất",
+            content: "Nhân ngày Nhà giáo Việt Nam 20/11/2025, em xin gửi đến thầy/cô lời tri ân chân thành nhất. Cảm ơn thầy/cô vì đã luôn kiên nhẫn, dịu dàng và tận tâm đồng hành cùng chúng em trên hành trình chinh phục tri thức."
+        },
+        {
+            title: "Lá thư thứ hai",
+            content: "Mỗi bài giảng của thầy/cô không chỉ là những con chữ, con số mà còn là nguồn cảm hứng lớn lao, là động lực để chúng em cố gắng tốt hơn mỗi ngày. Nhờ thầy/cô, em học được cách mơ ước, nỗ lực và không bỏ cuộc."
+        },
+        {
+            title: "Lá thư cuối",
+            content: "Em kính chúc thầy/cô luôn mạnh khỏe, hạnh phúc và giữ mãi ngọn lửa nhiệt huyết với nghề. Dù sau này có đi xa đến đâu, hình bóng thầy/cô và những bài học hôm nay vẫn sẽ luôn là hành trang quý giá trong tim em."
+        }
+    ];
+
+    let currentPageIndex = 0;
+    let titleIndex = 0;
+    let contentIndex = 0;
+    let titleTimer = null;
+    let contentTimer = null;
+
+    const pageElements = document.querySelectorAll('.letterPage');
+
+    function resetTyping(page, h2El, contentEl) {
+        clearInterval(titleTimer);
+        clearInterval(contentTimer);
+
+        titleIndex = 0;
+        contentIndex = 0;
+        h2El.textContent = '';
+        contentEl.textContent = '';
+
+        titleTimer = setInterval(() => {
+            if (titleIndex < page.title.length) {
+                h2El.textContent += page.title.charAt(titleIndex);
+                titleIndex++;
+            } else {
+                clearInterval(titleTimer);
+                setTimeout(() => startTypingContent(page, contentEl), 300);
+            }
+        }, 80);
+    }
+
+    function startTypingPage(pageIndex, animate = false) {
+        const nextPage = letterData[pageIndex];
+        const nextPageEl = pageElements[pageIndex];
+        const nextTitleEl = nextPageEl.querySelector('h2');
+        const nextContentEl = nextPageEl.querySelector('.contentLetter');
+
+        clearInterval(titleTimer);
+        clearInterval(contentTimer);
+
+        const prevPageEl = pageElements[currentPageIndex];
+
+        pageElements.forEach((p, idx) => {
+            p.classList.remove('active', 'slide-out-left', 'prep-slide-in', 'off-left', 'off-right');
+            if (idx < pageIndex) {
+                p.classList.add('off-left');
+            } else if (idx > pageIndex) {
+                p.classList.add('off-right');
+            }
+        });
+
+        if (animate) {
+            prevPageEl.classList.add('slide-out-left');
+
+            setTimeout(() => {
+                nextPageEl.classList.remove('off-right', 'off-left');
+                nextPageEl.classList.add('prep-slide-in');
+
+                resetTyping(nextPage, nextTitleEl, nextContentEl);
+
+                setTimeout(() => {
+                    nextPageEl.classList.remove('prep-slide-in');
+                    nextPageEl.classList.add('active');
+                }, 40);
+            }, 600);
+        } else {
+            nextPageEl.classList.remove('off-right', 'off-left');
+            nextPageEl.classList.add('active');
+            resetTyping(nextPage, nextTitleEl, nextContentEl);
+        }
+
+        currentPageIndex = pageIndex;
+    }
+
+    function startTypingContent(page, contentEl) {
+        contentTimer = setInterval(() => {
+            if (contentIndex < page.content.length) {
+                contentEl.textContent += page.content.charAt(contentIndex);
+                contentIndex++;
+            } else {
+                clearInterval(contentTimer);
+
+                if (currentPageIndex < letterData.length - 1) {
+                    setTimeout(() => {
+                        startTypingPage(currentPageIndex + 1, true);
+                    }, 3000);
+                }
+            }
+        }, 40);
+    }
+
+    $(document).ready(function () {
+        // Hover card
+        $('.valentines').mouseenter(function () {
+            $('.card').stop().animate({
+                top: '-90px'
+            }, 'slow');
+        }).mouseleave(function () {
+            $('.card').stop().animate({
+                top: 5
+            }, 'slow');
+        });
+
+        // Click card => mở thư 3 lá
+        $('.card').click(function () {
+            $(".wrapperLetterForm").fadeIn();
+
+            pageElements.forEach((p, idx) => {
+                p.querySelector('h2').textContent = '';
+                p.querySelector('.contentLetter').textContent = '';
+                p.classList.remove('active', 'slide-out-left', 'prep-slide-in', 'off-left', 'off-right');
+                if (idx === 0) {
+                    p.classList.add('active');
+                } else {
+                    p.classList.add('off-right');
+                }
+            });
+
+            currentPageIndex = 0;
+            startTypingPage(0, false);
+        });
+
+        // Đóng thư
+        $('.fa-xmark').click(function () {
+            $('.wrapperLetterForm').fadeOut();
+            clearInterval(titleTimer);
+            clearInterval(contentTimer);
+        });
+    });
+</script>
+
+<!-- Script: Book + bubble + auto flip + text-click + nhạc (ĐÃ CHỈNH THEO YÊU CẦU) -->
+<script>
+    $(document).ready(function () {
+
+        // Khởi tạo book: HIỂN THỊ SINGLE để bìa là 1 tờ, không có mảng bên trái
+        $("#book").turn({
+            width: 700,
+            height: 430,
+            autoCenter: true,
+            display: "single",
+            elevation: 150,
+            gradients: true,
+            acceleration: true,
+            duration: 700,
+            margin: [50, 50]
+        });
+
+        // Nhận số trang cuối cùng (anh2.png nằm trang 13)
+        const LAST_IMAGE_PAGE = 13;
+
+        // Khi lật trang: nếu trang hiển thị có chứa trang 13 -> hiện text click
+        $("#book").bind("turned", function (event, page, view) {
+            // view là mảng 2 phần tử, ví dụ [12,13]
+            if (view && view.indexOf(LAST_IMAGE_PAGE) !== -1) {
+                $("#text-click").addClass("show-click");
+            } else {
+                $("#text-click").removeClass("show-click");
+            }
+        });
+
+        // Tạo bong bóng bay
+        function createBubble() {
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+
+            const size = Math.random() * 25 + 10;
+            bubble.style.width = size + "px";
+            bubble.style.height = size + "px";
+
+            bubble.style.left = Math.random() * 100 + "vw";
+            bubble.style.bottom = "-50px";
+
+            const duration = Math.random() * 4 + 4;
+            bubble.style.animationDuration = duration + "s";
+            bubble.style.animationDelay = Math.random() * 2 + "s";
+
+            document.body.appendChild(bubble);
+
+            setTimeout(() => bubble.remove(), (duration + 2) * 1000);
+        }
+
+        setInterval(createBubble, 350);
+
+        // Sách bắt đầu ở trang 1 (bìa trước)
+        $("#book").turn("page", 1);
+
+        // Biến điều khiển auto lật (chỉ chạy sau khi click bìa)
+        let currentPage = 1;
+        const stopAt = 12; // trang bên trái của cặp cuối (12-13 có ảnh)
+        const speed = 650;
+
+        function autoFlip() {
+            if (currentPage < stopAt) {
+                currentPage += 2;
+                $("#book").turn("page", currentPage);
+                setTimeout(autoFlip, speed);
+            }
+        }
+
+        const bgMusic = document.getElementById("bg-music");
+
+        // Khi click vào TRANG BÌA -> lúc đó mới bắt đầu lật + phát nhạc
+        $(".front-cover").on("click", function (e) {
+            e.stopPropagation(); // tránh trigger click chỗ khác
+
+            // Phát nhạc khi click bìa
+            if (bgMusic && bgMusic.paused) {
+                bgMusic.play().catch(() => {});
+            }
+
+            // Chuyển sang chế độ DOUBLE sau khi bìa được click
+            $("#book").turn("display", "double");
+
+            // Chỉ khởi động 1 lần khi còn đang ở trang 1
+            if ($("#book").turn("page") === 1) {
+                $("#book").turn("page", 2); // mở bìa
+                currentPage = 2;
+
+                // Sau 0.8s bắt đầu auto lật dần đến cặp trang có ảnh
+                setTimeout(function () {
+                    autoFlip();
+                }, 800);
+            }
+        });
+
+            // CLICK VÀO ẢNH (2 TRANG CUỐI) MỚI CHUYỂN CẢNH SANG CASTLE
+        const bookContainer = document.querySelector("#book-container");
+        const castle = document.querySelector("#castle");
+
+        $("#book").on("click", ".page-image", function (e) {
+
+            e.stopPropagation();           
+            e.stopImmediatePropagation();  
+
+            // Chuyển trang castle
+            bookContainer.style.display = "none";
+            castle.style.display = "flex";
+        });
+ });
+
+</script>
+
+</body>
+</html>
